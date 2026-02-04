@@ -1,0 +1,55 @@
+version: 2
+
+models:
+
+  - name: stg_orders
+    description: "Staged orders table (deduplicated using window functions)"
+
+    columns:
+      - name: order_id
+        description: "Primary key for orders"
+        tests:
+          - not_null
+          - unique
+
+      - name: user_id
+        description: "User who placed the order"
+
+      - name: fulfillment_status
+        description: "Order fulfillment status"
+
+  - name: stg_order_line_items
+    description: "Flattened line items per order"
+
+    columns:
+      - name: order_id
+        description: "Foreign key to stg_orders"
+        tests:
+          - not_null
+
+  - name: stg_order_shipping_lines
+    description: "Flattened shipping lines per order"
+
+    columns:
+      - name: order_id
+        description: "Foreign key to stg_orders"
+        tests:
+          - not_null
+  - name: stg_order_line_items
+    description: "Flattened line items per order"
+
+    columns:
+      - name: order_id
+        description: "Foreign key to stg_orders"
+        tests:
+          - not_null
+
+  - name: stg_order_shipping_lines
+    description: "Flattened shipping lines per order"
+
+    columns:
+      - name: order_id
+        description: "Foreign key to stg_orders"
+        tests:
+          - not_null
+
