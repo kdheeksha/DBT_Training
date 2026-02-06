@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw
+    database: glossy-agency-485706-b9
+    schema: dbt_dk
+    tables:
+      - name: raw_orders
